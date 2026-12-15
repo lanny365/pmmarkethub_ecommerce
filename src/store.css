@@ -692,10 +692,29 @@
 .summary-row .text-link { padding: 0; }
 
 /* Home page sections filled from the live catalogue */
-:is(#categories, #featured, #daily, #drops, #home-picks, #member, #outlet) { scroll-margin-top: 170px; }
+:is(#categories, #featured, #daily, #drops, #home-picks, #member, #outlet, #get-app) { scroll-margin-top: 170px; }
 button.close-icon { flex: none; border: 0; background: none; }
 a.chat-bubble { display: block; }
 .drops-row article > a { display: grid; height: 100%; color: inherit; }
 .tv-heading a { color: inherit; font-weight: 700; text-decoration: underline; }
 .daily-clock + .daily-products button.heart:not(:disabled) { border: 1px solid #d7e2ef; border-radius: 50%; background: #ffffff; }
 .daily-clock + .daily-products button.heart.saved:not(:disabled) { background: #0d58a6; }
+
+/* Android app download */
+.get-app { display: flex; align-items: center; gap: 28px; margin: 16px 0; border-radius: 12px; background: linear-gradient(135deg, #10213a 0%, #0f5ed7 100%); color: #ffffff; padding: 28px; }
+.get-app > img { flex: none; width: 132px; height: 132px; border-radius: 28px; }
+.get-app-copy { display: grid; flex: 1 1 0; justify-items: start; gap: 12px; }
+.get-app :is(h2, h3, p) { margin: 0; }
+.get-app h2 { font-size: 1.7rem; line-height: 1.2; }
+.get-app h3 { font-size: 1rem; }
+.get-app-copy a { display: inline-flex; align-items: center; min-height: 48px; border-radius: 8px; background: #ffffff; color: #0d58a6; padding: 0 22px; font-weight: 700; }
+.get-app-copy a:hover { background: #e8f2ff; }
+.get-app-steps { flex: 1 1 0; border-left: 1px solid rgba(255, 255, 255, 0.3); padding-left: 28px; }
+.get-app-steps ol { display: grid; gap: 8px; margin: 10px 0 0; padding-left: 20px; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .get-app { flex-direction: column; align-items: flex-start; gap: 20px; padding: 22px 18px; }
+  .get-app > img { width: 88px; height: 88px; border-radius: 20px; }
+  .get-app-copy, .get-app-steps { flex: none; width: 100%; }
+  .get-app-steps { border-top: 1px solid rgba(255, 255, 255, 0.3); border-left: 0; padding: 18px 0 0; }
+}

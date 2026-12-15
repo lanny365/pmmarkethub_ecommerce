@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import appIcon from '../assets/app-icon.png';
 import smartHomeHero from '../assets/smart-home-hero.jpg';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { Empty, Loading, Problem, ProductImage } from '../components/ui.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { imageUrl, store } from '../lib/api.js';
 import { formatNaira } from '../lib/format.js';
-import { androidAppUrl } from '../lib/settings.js';
+import { androidAppUrl, appIsOnPlayStore } from '../lib/settings.js';
 import { useLoad, useTitle } from '../lib/useLoad.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -43,6 +44,7 @@ export function Home() {
         </>
       )}
       {cheapest.data?.content?.length > 0 && <Outlet products={cheapest.data.content} />}
+      {androidAppUrl && <GetApp />}
       <Testimonials />
     </>
   );
@@ -63,7 +65,7 @@ function Hero() {
         <div className="hero-points" aria-label="Shopping benefits">
           <button type="button" onClick={() => navigate('/shop')}>Fast delivery</button>
           <button type="button" onClick={() => navigate('/account/identity')}>Buy 50% on credit</button>
-          {androidAppUrl && <button type="button" onClick={() => window.open(androidAppUrl, '_blank', 'noreferrer')}>Download mobile app</button>}
+          {androidAppUrl && <button type="button" onClick={() => scrollToSection('get-app')}>Download mobile app</button>}
         </div>
       </div>
       <div className="hero-image-panel">
@@ -327,6 +329,32 @@ function Outlet({ products }) {
         <button type="button" onClick={() => navigate('/shop?sort=price-asc')}>See all low prices</button>
       </div>
       <div className="outlet-grid">{cards(products)}</div>
+    </section>
+  );
+}
+
+function GetApp() {
+  return (
+    <section className="get-app" id="get-app" aria-labelledby="get-app-title">
+      <img src={appIcon} alt="" width="160" height="160" loading="lazy" />
+      <div className="get-app-copy">
+        <h2 id="get-app-title">Get the PM Market Hub app</h2>
+        <p>Shop, pay and follow your orders from your Android phone.</p>
+        {appIsOnPlayStore
+          ? <a href={androidAppUrl} target="_blank" rel="noreferrer">Get it on Google Play</a>
+          : <a href={androidAppUrl}>Download for Android</a>}
+        <small>For Android 7.0 or newer</small>
+      </div>
+      {!appIsOnPlayStore && (
+        <div className="get-app-steps">
+          <h3>How to install</h3>
+          <ol>
+            <li>Tap the download button on your Android phone.</li>
+            <li>Open the file when the download finishes.</li>
+            <li>If your phone asks, allow installs from your browser, then tap Install.</li>
+          </ol>
+        </div>
+      )}
     </section>
   );
 }

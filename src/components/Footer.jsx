@@ -47,7 +47,7 @@ export function Footer() {
           {androidAppUrl && (
             <div className="footer-app">
               <h3>PM Market Hub app</h3>
-              <a href={androidAppUrl} target="_blank" rel="noreferrer">Get the Android app ›</a>
+              <Link to="/#get-app">Get the Android app ›</Link>
             </div>
           )}
           <a className="footer-x-account" href="https://x.com/pm_markethub" target="_blank" rel="noreferrer">X account: @pm_markethub</a>

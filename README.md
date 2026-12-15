@@ -18,7 +18,7 @@ Settings are in `.env`. They are built into the public website, so never put a p
 | Name | Meaning |
 | --- | --- |
 | `VITE_API_BASE_URL` | Address of the backend. |
-| `VITE_ANDROID_APP_URL` | Play Store link. While empty, the site does not mention the app. |
+| `VITE_ANDROID_APP_URL` | Link to the app's APK file or Play Store page. While empty, the site does not mention the app. |
 
 In development, calls to `/api` go through the Vite proxy to `VITE_API_BASE_URL`, which is the live backend: orders placed locally are real.
 
