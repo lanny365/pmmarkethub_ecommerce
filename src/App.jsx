@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AccountLayout } from './components/AccountLayout.jsx';
+import { FloatTools } from './components/FloatTools.jsx';
 import { Footer } from './components/Footer.jsx';
 import { Header } from './components/Header.jsx';
 import { Empty, Notice } from './components/ui.jsx';
@@ -21,14 +22,18 @@ import { Invoice } from './pages/Invoice.jsx';
 import { OrderDetails, Orders } from './pages/Orders.jsx';
 import { PaymentCallback, WalletCallback } from './pages/PaymentCallback.jsx';
 import { Product } from './pages/Product.jsx';
+import { Recent } from './pages/Recent.jsx';
 import { Shop } from './pages/Shop.jsx';
 import { Terms } from './pages/Terms.jsx';
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  // Links such as /#daily go to that part of the page, every time they are clicked.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, hash && key]);
 
   return (
     <div className="app-shell">
@@ -56,6 +61,7 @@ export default function App() {
             <Route path="notifications" element={<Notifications />} />
             <Route path="support" element={<Support />} />
           </Route>
+          <Route path="/recent" element={<Recent />} />
           <Route path="/help" element={<Faqs />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -65,6 +71,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <FloatTools />
       <Notice />
     </div>
   );

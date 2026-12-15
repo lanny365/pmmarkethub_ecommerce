@@ -500,6 +500,25 @@ button {
   color: #050b18;
 }
 
+.api-status {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #526071;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.api-status--connected {
+  border-color: #1f8a49;
+  color: #1f7a42;
+  background: #effaf3;
+}
+
 .refresh-button {
   position: relative;
   width: 32px;

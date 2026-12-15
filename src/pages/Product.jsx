@@ -5,6 +5,7 @@ import { Empty, Loading, Problem, ProductImage, QuantityPicker } from '../compon
 import { MAX_QUANTITY, useStore } from '../context/StoreContext.jsx';
 import { imageUrl, store } from '../lib/api.js';
 import { formatNaira } from '../lib/format.js';
+import { rememberProduct } from '../lib/recent.js';
 import { useLoad, useTitle } from '../lib/useLoad.js';
 
 export function Product() {
@@ -25,6 +26,9 @@ export function Product() {
     setImageIndex(0);
     setQuantity(1);
   }, [productId]);
+  useEffect(() => {
+    if (product) rememberProduct(product);
+  }, [product]);
 
   if (loading) return <Loading label="Loading product…" />;
   if (error && error.status !== 404) return <Problem error={error} onRetry={reload} />;

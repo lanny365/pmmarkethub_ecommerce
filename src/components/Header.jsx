@@ -38,6 +38,11 @@ export function Header() {
   return (
     <>
       <header className="site-header">
+        <div className="utility-bar">
+          <Link to="/#outlet">PM Outlet</Link>
+          <Link to="/account/support">PM Business</Link>
+          <Link to="/#drops">App Drops</Link>
+        </div>
         <div className="main-nav">
           <Link className="brand-logo" to="/" aria-label="PM Market Hub home"><LogoMark /></Link>
           <button className="menu-button" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
@@ -48,26 +53,30 @@ export function Header() {
             <input type="search" aria-label="Search products" placeholder="Search PM Market Hub" maxLength={80} value={search} onChange={(event) => setSearch(event.target.value)} />
             <button type="submit" aria-label="Search"></button>
           </form>
+          <Link className="store-link" to="/#home-picks">Enugu</Link>
           <Link className="cart-link" to="/cart" aria-label={`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}><span>{cartCount}</span> Cart</Link>
         </div>
         <nav className="category-nav" aria-label="Primary">
           <div className="primary-links">
-            <Link to="/shop">All products</Link>
-            {categories.list.slice(0, 5).map((category) => (
-              <Link key={category.id} to={`/shop?category=${category.id}`}>{category.name}</Link>
-            ))}
+            <Link to="/shop">Gift Ideas</Link>
+            <Link to="/#featured">Top Deals</Link>
+            <Link to="/#daily">Deal of the Day</Link>
+            <Link to="/#member">PM Memberships</Link>
+            <Link to="/account/plans">Credit Cards</Link>
+            <button className="saved-link" type="button" onClick={() => setMenuOpen(true)}>More</button>
           </div>
           <div className="account-links">
-            <Link className="saved-link" to="/saved"><span>{savedItems.length}</span> Saved items</Link>
-            <NavLink to="/orders">My orders</NavLink>
             {user ? (
               <>
                 <NavLink to="/account">Account{unreadCount > 0 && <span className="count" title="Unread notifications">{unreadCount}</span>}</NavLink>
                 <button className="saved-link" type="button" onClick={leave}>Sign out</button>
               </>
             ) : (
-              <NavLink to="/login">Sign in</NavLink>
+              <NavLink to="/login">Sign In</NavLink>
             )}
+            <NavLink to="/recent">Recently Viewed</NavLink>
+            <NavLink to="/orders">Order Status</NavLink>
+            <Link className="saved-link" to="/saved"><span>{savedItems.length}</span> Saved Items</Link>
           </div>
         </nav>
       </header>
@@ -84,6 +93,7 @@ export function Header() {
             {categories.list.map((category) => (
               <DrawerLink key={category.id} to={`/shop?category=${category.id}`}>{category.name}</DrawerLink>
             ))}
+            <DrawerLink to="/recent">Recently viewed</DrawerLink>
             <DrawerLink to="/saved">Saved items</DrawerLink>
             <DrawerLink to="/orders">My orders</DrawerLink>
             <DrawerLink to="/help">Help</DrawerLink>
